@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Re:Vive - Transform Your Assets into Sustainable Value</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset dan Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #2E8B57;
+            --secondary-blue: #1E90FF;
+            --accent-brown: #8B4513;
+            --light-gray: #f8f9fa;
+            --dark-gray: #333;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            text-decoration: none;
+        }
+
+        .logo-graphic {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-blue) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            font-size: 1.3rem;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(46, 139, 87, 0.3);
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-green);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--primary-green);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            padding: 0.8rem 1.8rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(46, 139, 87, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(46, 139, 87, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            padding: 150px 5% 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" opacity="0.1"><polygon fill="white" points="0,1000 1000,0 1000,1000"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-logo-large {
+            width: 120px;
+            height: 120px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            font-size: 2.8rem;
+            margin: 0 auto 2rem;
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 3px solid rgba(255,255,255,0.2);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: var(--white);
+            padding: 60px 5%;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            padding: 2rem 1rem;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--dark-gray);
+            font-weight: 600;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 5%;
+            background: var(--light-gray);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            font-weight: 800;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            margin-bottom: 4rem;
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-blue) 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: var(--white);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-gray);
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Marketplace Section */
+        .marketplace {
+            padding: 100px 5%;
+            background: var(--white);
+        }
+
+        .asset-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid var(--primary-green);
+            background: transparent;
+            color: var(--primary-green);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary-green);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .assets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .asset-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .asset-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .asset-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 3rem;
+            position: relative;
+        }
+
+        .asset-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.1);
+        }
+
+        .asset-details {
+            padding: 2rem;
+        }
+
+        .asset-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--dark-gray);
+        }
+
+        .asset-condition {
+            color: #666;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .asset-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+
+        .esg-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .view-item {
+            background: var(--secondary-blue);
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .view-item:hover {
+            background: #1a7ad9;
+            transform: translateY(-2px);
+        }
+
+        /* Consultation Section */
+        .consultation {
+            background: linear-gradient(135deg, var(--secondary-blue) 0%, var(--primary-green) 100%);
+            color: var(--white);
+            padding: 100px 5%;
+            text-align: center;
+            position: relative;
+        }
+
+        .consultation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" opacity="0.1"><circle fill="white" cx="500" cy="500" r="400"/></svg>');
+            background-size: cover;
+        }
+
+        .consultation-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .consultation-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.15);
+            padding: 3rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: var(--white);
+            color: var(--dark-gray);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-gray);
+            color: var(--white);
+            padding: 60px 5% 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-logo-graphic {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-blue) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .footer-logo-text {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: var(--primary-green);
+            font-size: 1.3rem;
+        }
+
+        .footer-section p, .footer-section a {
+            margin-bottom: 0.8rem;
+            display: block;
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-green);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-green);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #555;
+            color: #999;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .hero-logo-large {
+                width: 100px;
+                height: 100px;
+                font-size: 2.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .assets-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .consultation-form {
+                padding: 2rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <nav class="navbar">
+            <a href="#home" class="logo-container">
+                <div class="logo-graphic">Re:Vive</div>
+                <div class="logo-text">Re:Vive</div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#marketplace">Marketplace</a></li>
+                <li><a href="#consultation">Consultation</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="cta-button" onclick="scrollToConsultation()">
+                <i class="fas fa-calendar-check"></i> Free Consultation
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content fade-in-up">
+            <div class="hero-logo-large">Re:Vive</div>
+            <h1>Transform Your Assets into Sustainable Value</h1>
+            <p>Leverage our ESG consulting and technology solutions to optimize asset performance, reduce costs, and drive meaningful environmental and social impact.</p>
+            <button class="cta-button" onclick="scrollToConsultation()">
+                <i class="fas fa-leaf"></i> Start Your ESG Journey
+            </button>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item fade-in-up">
+                <div class="stat-number">150+</div>
+                <div class="stat-label">Projects Completed</div>
+            </div>
+            <div class="stat-item fade-in-up">
+                <div class="stat-number">45%</div>
+                <div class="stat-label">Average Cost Reduction</div>
+            </div>
+            <div class="stat-item fade-in-up">
+                <div class="stat-number">8.5/10</div>
+                <div class="stat-label">Average ESG Score</div>
+            </div>
+            <div class="stat-item fade-in-up">
+                <div class="stat-number">95%</div>
+                <div class="stat-label">Client Satisfaction</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2 class="section-title">Our Comprehensive Services</h2>
+        <p class="section-subtitle">End-to-end solutions for sustainable asset management and ESG compliance</p>
+        
+        <div class="services-grid">
+            <div class="service-card fade-in-up">
+                <div class="service-icon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <h3>ESG Consulting</h3>
+                <p>Develop comprehensive ESG frameworks, compliance strategies, and sustainability roadmaps tailored to your organization's specific needs and industry requirements.</p>
+            </div>
+            
+            <div class="service-card fade-in-up">
+                <div class="service-icon">
+                    <i class="fas fa-recycle"></i>
+                </div>
+                <h3>Asset Transformation</h3>
+                <p>Extend asset lifespan through data-driven maintenance, circular economy implementation, waste reduction strategies, and optimization approaches.</p>
+            </div>
+            
+            <div class="service-card fade-in-up">
+                <div class="service-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Sustainability Reporting</h3>
+                <p>Automated ESG reporting, compliance monitoring, and performance tracking with our advanced technology platform and expert analysis.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marketplace Section -->
+    <section class="marketplace" id="marketplace">
+        <h2 class="section-title">Sustainable Asset Marketplace</h2>
+        <p class="section-subtitle">Discover pre-vetted, sustainable assets with verified ESG impact scores</p>
+        
+        <div class="asset-filters">
+            <button class="filter-btn active" onclick="filterAssets('all')">
+                <i class="fas fa-th"></i> All Assets
+            </button>
+            <button class="filter-btn" onclick="filterAssets('office')">
+                <i class="fas fa-building"></i> Office Equipment
+            </button>
+            <button class="filter-btn" onclick="filterAssets('industrial')">
+                <i class="fas fa-industry"></i> Industrial
+            </button>
+            <button class="filter-btn" onclick="filterAssets('technology')">
+                <i class="fas fa-laptop"></i> Technology
+            </button>
+        </div>
+
+        <div class="assets-grid">
+            <!-- Asset 1 -->
+            <div class="asset-card fade-in-up" data-category="office">
+                <div class="asset-image">
+                    <i class="fas fa-chair"></i>
+                </div>
+                <div class="asset-details">
+                    <h3 class="asset-title">Ergonomic Office Desk</h3>
+                    <p class="asset-condition">Used - Good Condition • Carbon Saved: 120kg</p>
+                    <p class="asset-price">$150</p>
+                    <div class="esg-badge">
+                        <i class="fas fa-star"></i> ESG Score: 8.2/10
+                    </div>
+                    <button class="view-item" onclick="viewAsset('desk')">
+                        <i class="fas fa-eye"></i> View Item Details
+                    </button>
+                </div>
+            </div>
+
+            <!-- Asset 2 -->
+            <div class="asset-card fade-in-up" data-category="office">
+                <div class="asset-image">
+                    <i class="fas fa-chair-office"></i>
+                </div>
+                <div class="asset-details">
+                    <h3 class="asset-title">Ergonomic Office Chair</h3>
+                    <p class="asset-condition">Used - Like New • Carbon Saved: 85kg</p>
+                    <p class="asset-price">$120</p>
+                    <div class="esg-badge">
+                        <i class="fas fa-star"></i> ESG Score: 8.5/10
+                    </div>
+                    <button class="view-item" onclick="viewAsset('chair')">
+                        <i class="fas fa-eye"></i> View Item Details
+                    </button>
+                </div>
+            </div>
+
+            <!-- Asset 3 -->
+            <div class="asset-card fade-in-up" data-category="technology">
+                <div class="asset-image">
+                    <i class="fas fa-projector"></i>
+                </div>
+                <div class="asset-details">
+                    <h3 class="asset-title">LED Projector</h3>
+                    <p class="asset-condition">Used - Excellent • Energy Efficient</p>
+                    <p class="asset-price">$200</p>
+                    <div class="esg-badge">
+                        <i class="fas fa-star"></i> ESG Score: 8.7/10
+                    </div>
+                    <button class="view-item" onclick="viewAsset('projector')">
+                        <i class="fas fa-eye"></i> View Item Details
+                    </button>
+                </div>
+            </div>
+
+            <!-- Asset 4 -->
+            <div class="asset-card fade-in-up" data-category="industrial">
+                <div class="asset-image">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <div class="asset-details">
+                    <h3 class="asset-title">CNC Machine</h3>
+                    <p class="asset-condition">Refurbished - Excellent • Waste Reduced: 300kg</p>
+                    <p class="asset-price">$2,500</p>
+                    <div class="esg-badge">
+                        <i class="fas fa-star"></i> ESG Score: 9.1/10
+                    </div>
+                    <button class="view-item" onclick="viewAsset('cnc')">
+                        <i class="fas fa-eye"></i> View Item Details
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consultation Section -->
+    <section class="consultation" id="consultation">
+        <div class="consultation-content fade-in-up">
+            <h2 class="section-title">Start Your Sustainability Journey</h2>
+            <p style="margin-bottom: 3rem; font-size: 1.2rem;">
+                Complete our quick assessment to discover how Re:Vive can help transform your assets and drive sustainable value for your organization.
+            </p>
+            
+            <div class="consultation-form">
+                <div class="form-group">
+                    <label for="organization"><i class="fas fa-building"></i> What type of organization are you?</label>
+                    <select id="organization">
+                        <option value="">Select Organization Type</option>
+                        <option value="corporation">Corporation</option>
+                        <option value="government">Government</option>
+                        <option value="educational">Educational Institution</option>
+                        <option value="nonprofit">Non-profit Organization</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="challenge"><i class="fas fa-tasks"></i> What's your primary challenge?</label>
+                    <select id="challenge">
+                        <option value="">Select Primary Challenge</option>
+                        <option value="compliance">ESG Compliance</option>
+                        <option value="cost">Cost Reduction</option>
+                        <option value="optimization">Asset Optimization</option>
+                        <option value="sustainability">Sustainability Goals</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="assets"><i class="fas fa-boxes"></i> Number of assets managed?</label>
+                    <select id="assets">
+                        <option value="">Select Asset Range</option>
+                        <option value="less100">Less than 100</option>
+                        <option value="100-500">100-500</option>
+                        <option value="500-2000">500-2,000</option>
+                        <option value="2000plus">More than 2,000</option>
+                    </select>
+                </div>
+
+                <button class="cta-button" style="width: 100%; padding: 1.2rem;" onclick="submitAssessment()">
+                    <i class="fas fa-rocket"></i> Get Your Free Assessment
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <div class="footer-logo-graphic">RV</div>
+                    <div class="footer-logo-text">Re:Vive</div>
+                </div>
+                <p>Transforming assets into sustainable value through innovative ESG consulting and technology solutions.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Information</h3>
+                <p><i class="fas fa-envelope"></i> info@revive-sustainability.com</p>
+                <p><i class="fas fa-phone"></i> +62-21-1234-5678</p>
+                <p><i class="fas fa-map-marker-alt"></i> Jakarta, Indonesia</p>
+                <p><i class="fas fa-clock"></i> Mon-Fri: 9:00 AM - 6:00 PM</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <p><a href="#services"><i class="fas fa-arrow-right"></i> Our Services</a></p>
+                <p><a href="#marketplace"><i class="fas fa-arrow-right"></i> Asset Marketplace</a></p>
+                <p><a href="#consultation"><i class="fas fa-arrow-right"></i> Free Consultation</a></p>
+                <p><a href="#"><i class="fas fa-arrow-right"></i> Case Studies</a></p>
+            </div>
+
+            <div class="footer-section">
+                <h3>ESG Resources</h3>
+                <p><a href="#"><i class="fas fa-book"></i> Sustainability Guides</a></p>
+                <p><a href="#"><i class="fas fa-chart-bar"></i> ESG Reporting Templates</a></p>
+                <p><a href="#"><i class="fas fa-graduation-cap"></i> Training Programs</a></p>
+                <p><a href="#"><i class="fas fa-newspaper"></i> Industry Insights</a></p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 Re:Vive Sustainable Asset Solutions. All rights reserved. | Building a Greener Future Together</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling untuk navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Filter assets di marketplace
+        function filterAssets(category) {
+            const assets = document.querySelectorAll('.asset-card');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            
+            // Update active filter button
+            filterBtns.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.toLowerCase().includes(category) || (category === 'all' && btn.textContent.includes('All Assets'))) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Show/hide assets based on category
+            assets.forEach(asset => {
+                if (category === 'all' || asset.getAttribute('data-category') === category) {
+                    asset.style.display = 'block';
+                } else {
+                    asset.style.display = 'none';
+                }
+            });
+        }
+
+        // Scroll to consultation section
+        function scrollToConsultation() {
+            document.getElementById('consultation').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // View asset details
+        function viewAsset(assetType) {
+            const assetNames = {
+                'desk': 'Ergonomic Office Desk',
+                'chair': 'Ergonomic Office Chair', 
+                'projector': 'LED Projector',
+                'cnc': 'CNC Machine'
+            };
+            
+            alert(`🔍 Viewing details for: ${assetNames[assetType]}\n\nIn a full implementation, this would open a detailed modal with:\n• Complete specifications\n• ESG impact metrics\n• Sustainability certificate\n• Purchase/lease options\n• Customer reviews`);
+        }
+
+        // Submit assessment form
+        function submitAssessment() {
+            const organization = document.getElementById('organization').value;
+            const challenge = document.getElementById('challenge').value;
+            const assets = document.getElementById('assets').value;
+            
+            if (!organization || !challenge || !assets) {
+                alert('Please complete all fields to get your free assessment.');
+                return;
+            }
+            
+            // Show success message
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.8);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 10000;
+            `;
+            
+            modal.innerHTML = `
+                <div style="
+                    background: white;
+                    padding: 3rem;
+                    border-radius: 20px;
+                    text-align: center;
+                    max-width: 500px;
+                    margin: 2rem;
+                ">
+                    <div style="font-size: 4rem; color: #2E8B57; margin-bottom: 1rem;">🎉</div>
+                    <h2 style="color: #2E8B57; margin-bottom: 1rem;">Thank You!</h2>
+                    <p style="margin-bottom: 2rem; line-height: 1.6;">
+                        Your assessment has been submitted successfully! Our ESG specialists will contact you within 24 hours with your personalized assessment and recommendations.
+                    </p>
+                    <button onclick="this.parentElement.parentElement.remove()" style="
+                        background: #2E8B57;
+                        color: white;
+                        border: none;
+                        padding: 1rem 2rem;
+                        border-radius: 8px;
+                        cursor: pointer;
+                        font-weight: bold;
+                    ">
+                        Close
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Reset form
+            document.getElementById('organization').value = '';
+            document.getElementById('challenge').value = '';
+            document.getElementById('assets').value = '';
+        }
+
+        // Add scroll animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add animation to elements on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all elements with fade-in-up class
+            document.querySelectorAll('.fade-in-up').forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(30px)';
+                element.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                observer.observe(element);
+            });
+
+            // Header background on scroll
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if (window.scrollY > 100) {
+                    header.style.background = 'rgba(255,255,255,0.95)';
+                    header.style.backdropFilter = 'blur(10px)';
+                } else {
+                    header.style.background = 'var(--white)';
+                    header.style.backdropFilter = 'none';
+                }
+            });
+        });
+
+        // Add loading animation
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
